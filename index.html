@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHuella | Videojuego Educativo 2D</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="hero">
+        <nav class="navbar">
+            <span class="logo">EcoHuella</span>
+            <ul class="nav-links">
+                <li><a href="#sinopsis">Sinopsis</a></li>
+                <li><a href="#objetivos">Objetivos</a></li>
+                <li><a href="#galeria">Piezas Gráficas</a></li>
+                <li><a href="#sistema">Sistema</a></li>
+                <li><a href="#jugar" class="btn-nav">Jugar WebGL</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <h1>EcoHuella</h1>
+            <p class="subtitulo">Videojuego Educativo 2D para la Clasificación de Residuos Sólidos</p>
+            <a href="https://sthef-07.itch.io/ecohuella" target="_blank" rel="noopener noreferrer" class="btn-principal">Probar Prototipo WebGL</a>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Sinopsis y Problemática -->
+        <section id="sinopsis" class="seccion-grid">
+            <article class="tarjeta">
+                <h2>Sinopsis</h2>
+                <p>
+                    <strong>EcoHuella</strong> es una experiencia multimedia interactiva desarrollada en Unity 2D que enseña, mediante gamificación, la correcta separación de residuos sólidos en entornos escolares. El jugador asume el reto de restaurar un aula de clases clasificando distintos desechos en las canecas correspondientes según el código de colores vigente en Colombia, recibiendo retroalimentación audiovisual inmediata.
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <h2>Problemática Abordada</h2>
+                <p>
+                    El desconocimiento o la aplicación incorrecta de la separación de residuos en la fuente dentro de las instituciones educativas genera contaminación cruzada y dificulta el aprovechamiento de materiales reciclables. Los métodos tradicionales de sensibilización suelen ser pasivos y poco atractivos para públicos jóvenes, lo que hace necesaria una alternativa interactiva y práctica.
+                </p>
+            </article>
+        </section>
+
+        <!-- Objetivos y Público Objetivo -->
+        <section id="objetivos" class="seccion-grid">
+            <article class="tarjeta">
+                <h2>Objetivos</h2>
+                <p><strong>Objetivo General:</strong> Desarrollar un sistema multimedia interactivo 2D en Unity que fortalezca el aprendizaje sobre la clasificación de residuos sólidos bajo la Resolución 2184 de 2019.</p>
+                <ul class="lista-detalle">
+                    <li>Implementar una mecánica intuitiva de arrastrar y soltar (<em>drag-and-drop</em>) con validación por etiquetas y colisionadores 2D.</li>
+                    <li>Diseñar una interfaz accesible con alto contraste y retroalimentación sonora de acierto y error.</li>
+                    <li>Validar y optimizar el prototipo con usuarios reales para su despliegue web en formato WebGL.</li>
+                </ul>
+            </article>
+
+            <article class="tarjeta">
+                <h2>Público Objetivo</h2>
+                <p>
+                    Estudiantes de educación básica y media (entre 10 y 17 años) y comunidad educativa en general con acceso a un navegador web y conocimientos básicos de uso de computador o <em>touchpad</em>.
+                </p>
+                <h3>Libro de Producción</h3>
+                <p>Consulta el documento completo de planeación, guion técnico, paleta de colores, mapa de navegación e inventario de recursos del proyecto:</p>
+                <a href="assets/Libro_Produccion_EcoHuella.pdf" target="_blank" rel="noopener noreferrer" class="btn-secundario">Ver Libro de Producción (PDF)</a>
+            </article>
+        </section>
+
+        <!-- Piezas Gráficas -->
+        <section id="galeria" class="seccion-bloque">
+            <h2>Piezas Gráficas Relevantes</h2>
+            <p class="intro-seccion">Capturas clave de la interfaz, el escenario del aula y las mecánicas de interacción implementadas en la versión final.</p>
+            <div class="galeria-grid">
+                <figure class="pieza">
+                    <img src="assets/pantalla_inicio.png" alt="Pantalla de inicio de EcoHuella">
+                    <figcaption>Pantalla de inicio con panel oscuro optimizado para legibilidad.</figcaption>
+                </figure>
+                <figure class="pieza">
+                    <img src="assets/escenario_juego.png" alt="Escenario del aula con canecas y residuos">
+                    <figcaption>Entorno del aula con canecas reglamentarias (verde, blanca y negra).</figcaption>
+                </figure>
+                <figure class="pieza">
+                    <img src="assets/pantalla_victoria.png" alt="Pantalla de victoria con puntaje final y botón de reinicio">
+                    <figcaption>Pantalla de victoria con puntaje final y botón de reinicio.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Descripción del Sistema Interactivo y Recursos -->
+        <section id="sistema" class="seccion-grid">
+            <article class="tarjeta">
+                <h2>Descripción del Sistema Interactivo</h2>
+                <p>
+                    El sistema está construido bajo una arquitectura orientada a componentes en Unity 2D, dividida en tres estados de navegación:
+                </p>
+                <ul class="lista-detalle">
+                    <li><strong>Inicio (<code>PanelInicio</code>):</strong> Presenta el contexto y las instrucciones con un botón de arranque.</li>
+                    <li><strong>Bucle de juego:</strong> Controlado por <code>ArrastrarResiduo.cs</code> (captura de puntero y validación por <code>OnTriggerEnter2D</code>) y <code>ControladorPuntaje.cs</code> (marcador en tiempo real y conteo de residuos).</li>
+                    <li><strong>Cierre (<code>PanelVictoria</code>):</strong> Oculta el HUD superior, muestra el puntaje acumulado y permite reiniciar el nivel mediante <code>SceneManager</code>.</li>
+                </ul>
+            </article>
+
+            <article class="tarjeta">
+                <h2>Recursos Utilizados</h2>
+                <ul class="lista-detalle">
+                    <li><strong>Motor y compilación:</strong> Unity 6.6 (6000.6.3f1) y módulo WebGL Build Support.</li>
+                    <li><strong>Programación:</strong> Lenguaje C# en Visual Studio Code.</li>
+                    <li><strong>Interfaz y tipografía:</strong> Unity UI (Canvas) y TextMeshPro con contornos y sombras.</li>
+                    <li><strong>Multimedia:</strong> Sprites 2D del aula, canecas y residuos; clips de audio de acierto y error.</li>
+                    <li><strong>Despliegue:</strong> Alojamiento web en itch.io.</li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Acceso al Prototipo WebGL -->
+        <section id="jugar" class="seccion-webgl">
+            <h2>Acceso al Prototipo WebGL</h2>
+            <p>Interactúa directamente con la versión final de <strong>EcoHuella</strong> desde tu navegador web.</p>
+            
+            <div class="acciones-webgl">
+                <a href="https://sthef-07.itch.io/ecohuella" target="_blank" rel="noopener noreferrer" class="btn-principal">Abrir EcoHuella en itch.io</a>
+            </div>
+            <p class="nota-webgl">Recomendado: activar el botón de pantalla completa dentro del juego para una mejor experiencia.</p>
+        </section>
+
+        <!-- Créditos y Referencias -->
+        <section id="creditos" class="seccion-bloque">
+            <h2>Créditos y Referencias</h2>
+            <div class="seccion-grid">
+                <article class="tarjeta">
+                    <h3>Créditos</h3>
+                    <p><strong>Autora, diseño y desarrollo:</strong> Abby Sthefany Gelvez Castañeda</p>
+                    <p><strong>Programa:</strong> Ingeniería Multimedia – Universidad Nacional Abierta y a Distancia (UNAD)</p>
+                    <p><strong>Año:</strong> 2026</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Referencias</h3>
+                    <ul class="lista-referencias">
+                        <li>Ministerio de Ambiente y Desarrollo Sostenible. (2019). <em>Resolución 2184 de 2019: Código de colores para la separación de residuos sólidos en la fuente</em>. Bogotá, Colombia.</li>
+                        <li>Kapp, K. M. (2012). <em>The Gamification of Learning and Instruction</em>. John Wiley &amp; Sons.</li>
+                        <li>Unity Technologies. (2023). <em>Manual del usuario de Unity</em>. docs.unity3d.com</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>EcoHuella &copy; 2026 – Proyecto de Sistema Multimedia Interactivo</p>
+    </footer>
+
+</body>
+</html>
